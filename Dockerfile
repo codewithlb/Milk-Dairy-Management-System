@@ -2,10 +2,9 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-COPY linux_wheels/ /linux_wheels/
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir --no-index --find-links=/linux_wheels -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
