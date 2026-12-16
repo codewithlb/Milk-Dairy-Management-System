@@ -1,5 +1,11 @@
 # 🥛 Milk Dairy Management System
 
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-red)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+
 A backend-based **Milk Dairy Management System** designed to manage farmers, daily milk collections, payments, reports, and receipts efficiently.
 
 The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with JWT-based authentication and a RESTful API architecture.
@@ -12,6 +18,7 @@ The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with
 
 - Admin login
 - JWT authentication
+- OAuth2 Password Flow
 - Protected API endpoints
 - Role-based access control
 
@@ -67,6 +74,43 @@ The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with
 
 ---
 
+## 🌐 Live Demo
+
+**Live API:**  
+https://milk-dairy-backend-vatt.onrender.com
+
+**Swagger API Documentation:**  
+https://milk-dairy-backend-vatt.onrender.com/docs
+
+---
+
+## 🏗️ System Architecture
+
+```text
+┌──────────────────────┐
+│   Flutter App        │
+│   Mobile Frontend    │
+└──────────┬───────────┘
+           │
+           │ REST API
+           ▼
+┌──────────────────────┐
+│   FastAPI Backend    │
+│   Python             │
+└──────────┬───────────┘
+           │
+           │ SQLAlchemy ORM
+           ▼
+┌──────────────────────┐
+│   PostgreSQL         │
+│   Database           │
+└──────────────────────┘
+```
+
+The Flutter application communicates with the FastAPI backend through REST APIs, while PostgreSQL is used for persistent data storage.
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Backend
@@ -74,7 +118,6 @@ The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with
 - Python
 - FastAPI
 - SQLAlchemy
-- PostgreSQL
 - Pydantic
 
 ### Authentication
@@ -95,32 +138,17 @@ The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with
 - ReportLab
 - OpenPyXL
 
+### DevOps
+
+- Docker
+- Docker Compose
+
 ### Development Tools
 
 - Git
 - GitHub
 - VS Code
 - Uvicorn
-- Docker
-- Docker Compose
-
----
-
-## 🏗️ System Architecture
-
-```text
-Flutter Application
-        │
-        │ REST API
-        ▼
-   FastAPI Backend
-        │
-        │ SQLAlchemy ORM
-        ▼
-   PostgreSQL Database
-```
-
-The backend provides REST APIs that can be consumed by the Flutter mobile application or other client applications.
 
 ---
 
@@ -141,6 +169,8 @@ backend/
 │
 ├── .gitignore
 ├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -148,7 +178,7 @@ backend/
 
 ## 🔌 API Modules
 
-The backend is organized into separate API modules:
+The backend is organized into modular API routers:
 
 ```text
 Authentication
@@ -161,21 +191,103 @@ Ledger
 Receipts
 ```
 
-This modular router structure keeps the FastAPI application organized and easier to maintain.
+This modular structure keeps the FastAPI application organized, maintainable, and easier to extend.
 
 ---
 
-## 📚 API Documentation
+## 👨‍🌾 Farmer API
 
-FastAPI provides interactive API documentation through Swagger UI.
+Example endpoints:
 
-### Swagger UI
+```http
+GET    /farmers/
+POST   /farmers/
+GET    /farmers/{farmer_id}
+PUT    /farmers/{farmer_id}
+DELETE /farmers/{farmer_id}
+```
 
-https://milk-dairy-backend-vatt.onrender.com/docs
+---
 
-### Live API
+## 🥛 Milk Collection API
 
-https://milk-dairy-backend-vatt.onrender.com
+Example endpoints:
+
+```http
+GET    /milk-collections/
+POST   /milk-collections/
+```
+
+The collection system records:
+
+```text
+Farmer
+Date
+Shift
+Quantity
+FAT
+SNF
+Rate
+Amount
+```
+
+The system prevents duplicate entries for the same:
+
+```text
+Farmer + Date + Shift
+```
+
+---
+
+## 💰 Payment Module
+
+The payment module manages farmer payment records.
+
+It supports:
+
+```text
+Total Liters
+Total Amount
+Payment Status
+Payment Method
+Payment Date
+Farmer Payment History
+```
+
+> 🚧 Some payment functionality is currently under development.
+
+---
+
+## 📊 Reports
+
+The system provides reporting functionality for dairy operations.
+
+Supported reports include:
+
+- Daily milk collection
+- Farmer-wise collection
+- Date-range collection
+- Total milk quantity
+- Total collection amount
+- Excel payment reports
+
+---
+
+## 📄 PDF Receipts
+
+Payment receipts can be generated as PDF documents.
+
+A receipt can contain:
+
+```text
+Farmer Details
+Milk Collection Details
+Total Quantity
+Total Amount
+Payment Information
+```
+
+PDF generation is implemented using **ReportLab**.
 
 ---
 
@@ -183,7 +295,7 @@ https://milk-dairy-backend-vatt.onrender.com
 
 The application uses **PostgreSQL** as the primary database.
 
-Main database tables include:
+Main tables include:
 
 ```text
 admins
@@ -192,7 +304,9 @@ milk_collection
 payments
 ```
 
-The milk collection module prevents duplicate entries using:
+### Milk Collection Constraint
+
+Duplicate milk collection is prevented using:
 
 ```text
 farmer_id
@@ -200,7 +314,31 @@ collection_date
 shift
 ```
 
-This ensures that the same farmer cannot have duplicate morning or evening collection records for the same date.
+For example, the same farmer cannot have two morning collection records for the same date.
+
+---
+
+## 🔐 Security
+
+The API uses JWT-based authentication.
+
+Authentication flow:
+
+```text
+User Login
+    ↓
+Validate Credentials
+    ↓
+Generate JWT Token
+    ↓
+Client Stores Token
+    ↓
+Token Sent With API Request
+    ↓
+Protected Endpoint
+```
+
+Passwords are stored using secure password hashing rather than plain text.
 
 ---
 
@@ -208,7 +346,7 @@ This ensures that the same farmer cannot have duplicate morning or evening colle
 
 The backend is containerized using Docker.
 
-Docker Compose can be used to run the backend and PostgreSQL database together.
+Start the application using Docker Compose:
 
 ```bash
 docker compose up -d
@@ -220,24 +358,30 @@ Check running containers:
 docker compose ps
 ```
 
+Stop containers:
+
+```bash
+docker compose down
+```
+
 ---
 
 ## ▶️ Run Locally
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone <BACKEND_GITHUB_URL>
 cd <PROJECT_FOLDER>
 ```
 
-### 2. Create virtual environment
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate virtual environment
+### 3. Activate Virtual Environment
 
 Windows:
 
@@ -245,15 +389,15 @@ Windows:
 venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Environment Variables
 
-Create a `.env` file and configure the database URL and JWT settings.
+Create a `.env` file.
 
 Example:
 
@@ -263,105 +407,46 @@ SECRET_KEY=your_secret_key
 ALGORITHM=HS256
 ```
 
-### 6. Run the server
+> Do not commit your `.env` file to GitHub.
+
+### 6. Run the Backend
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-The API will be available at:
+The API will run at:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Swagger documentation:
+---
+
+## 📚 API Documentation
+
+FastAPI automatically generates interactive API documentation.
+
+### Swagger UI
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
----
+### OpenAPI
 
-## 🌐 Deployment
+```text
+http://127.0.0.1:8000/openapi.json
+```
 
-The FastAPI backend is deployed on **Render** using Docker.
-
-### Live Backend
-
-https://milk-dairy-backend-vatt.onrender.com
-
-### Swagger Documentation
+### Production Swagger
 
 https://milk-dairy-backend-vatt.onrender.com/docs
 
 ---
 
-## 📱 Flutter Application
+## 🌐 Deployment
 
-A Flutter frontend has been developed separately to consume the backend REST APIs.
+The backend is deployed on **Render** using Docker.
 
-**Flutter Repository:**
-
-`<FLUTTER_GITHUB_URL>`
-
-The Flutter application communicates with the deployed FastAPI backend through REST APIs.
-
----
-
-## 🔮 Future Improvements
-
-- Complete payment module
-- Farmer mobile application
-- Online payment gateway integration
-- Automatic payment processing
-- SMS/WhatsApp notifications
-- Advanced analytics dashboard
-- Production logging and monitoring
-- Cloud-based document storage
-
----
-
-## 🎯 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Building REST APIs with FastAPI
-- PostgreSQL database integration
-- SQLAlchemy ORM
-- JWT authentication
-- OAuth2 authentication flow
-- API authorization
-- Database migrations with Alembic
-- Docker and Docker Compose
-- PDF generation
-- Excel report generation
-- Git and GitHub
-- Deploying a backend application to Render
-- Connecting a Flutter application with a REST API
-
----
-
-## 👨‍💻 Developer
-
-**Laxman Bansode**
-
-Computer Engineering Student | Python Backend Developer
-
-### Skills
-
-```text
-Python
-FastAPI
-REST APIs
-PostgreSQL
-SQLAlchemy
-JWT Authentication
-Docker
-Flutter
-Git & GitHub
-```
-
----
-
-⭐ **If you find this project useful, consider giving the repository a star.**
+### Production API
