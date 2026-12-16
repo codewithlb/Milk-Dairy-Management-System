@@ -1,17 +1,12 @@
-```yaml
 services:
   backend:
     build: .
     container_name: milk-dairy-backend
     environment:
-<<<<<<< HEAD
-      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/milk_dairy
+      DATABASE_URL: ${DATABASE_URL}
       SECRET_KEY: ${SECRET_KEY}
       ALGORITHM: ${ALGORITHM:-HS256}
-=======
-      DATABASE_URL: ${DATABASE_URL}
       CORS_ORIGINS: ${CORS_ORIGINS}
->>>>>>> 56fb54b (Add Alembic migrations and production CORS configuration)
     ports:
       - "8000:8000"
     depends_on:
@@ -39,4 +34,3 @@ services:
 
 volumes:
   milk_dairy_data:
-```
