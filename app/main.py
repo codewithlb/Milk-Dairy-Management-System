@@ -1,12 +1,7 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from app.models.payment import Payment
-from app.models.admin import Admin
-
-from app.database.database import Base, engine
-from app.models.farmer import Farmer
-from app.models.milk_collection import MilkCollection
 
 from app.routers import payment
 from app.routers import farmer
@@ -17,15 +12,15 @@ from app.routers import ledger
 from app.routers import auth
 
 
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="Milk Dairy Management API")
 
 
 # CORS Configuration
+cors_origins = os.getenv("CORS_ORIGINS", "").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
