@@ -1,11 +1,12 @@
+```yaml
 services:
   backend:
     build: .
     container_name: milk-dairy-backend
-    env_file:
-      - .env
     environment:
-        DATABASE_URL: ${DATABASE_URL}
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/milk_dairy
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
     ports:
       - "8000:8000"
     depends_on:
@@ -33,3 +34,4 @@ services:
 
 volumes:
   milk_dairy_data:
+```
