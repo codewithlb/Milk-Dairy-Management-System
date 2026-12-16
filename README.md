@@ -4,155 +4,240 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-green)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-red)
+![Alembic](https://img.shields.io/badge/Alembic-Migrations-orange)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![Flutter](https://img.shields.io/badge/Flutter-Mobile%20App-blue)
 
-A backend-based **Milk Dairy Management System** designed to manage farmers, daily milk collections, payments, reports, and receipts efficiently.
+A full-stack **Milk Dairy Management System** designed to manage farmers, daily milk collections, payments, reports, and receipts through a modern REST API and Flutter application.
 
-The project is built using **Python, FastAPI, PostgreSQL, and SQLAlchemy**, with JWT-based authentication and a RESTful API architecture.
+The backend is built with **Python, FastAPI, PostgreSQL, SQLAlchemy, and Alembic**, containerized using **Docker**, and deployed on **Render**.
+
+The project demonstrates practical backend development concepts including REST API design, authentication, database management, validation, migrations, reporting, PDF generation, Docker deployment, and Flutter API integration.
 
 ---
 
-## 🚀 Features
+## 🚀 Live Demo
 
-### 🔐 Authentication
+### 🌐 Live Backend API
+
+**Production API:**
+
+https://milk-dairy-backend-vatt.onrender.com
+
+### 📚 Swagger API Documentation
+
+**Interactive Swagger UI:**
+
+https://milk-dairy-backend-vatt.onrender.com/docs
+
+FastAPI automatically provides interactive API documentation through Swagger UI and an OpenAPI schema.
+
+---
+
+# ✨ Features
+
+## 🔐 Authentication
 
 - Admin login
-- JWT authentication
+- JWT-based authentication
 - OAuth2 Password Flow
 - Protected API endpoints
-- Role-based access control
+- Secure password hashing
+- Authentication dependencies for protected routes
 
-### 👨‍🌾 Farmer Management
+---
+
+## 👨‍🌾 Farmer Management
 
 - Add farmer
 - View all farmers
 - View farmer by ID
 - Update farmer
 - Delete farmer
+- Farmer information management
 - Unique mobile number validation
+- Farmer-wise milk collection history
 
-### 🥛 Milk Collection
+---
 
-- Morning and evening milk collection
-- Quantity tracking
-- FAT and SNF tracking
+## 🥛 Milk Collection
+
+The system supports daily milk collection management.
+
+### Collection Information
+
+- Farmer
+- Collection date
+- Morning / Evening shift
+- Milk quantity
+- FAT
+- SNF
+- Rate
+- Total amount
+
+### Collection Features
+
+- Morning milk collection
+- Evening milk collection
 - Automatic amount calculation
 - Farmer-wise collection
 - Date-wise collection
 - Daily collection summary
 - Duplicate collection prevention
 
-### 💰 Payment Management
+A farmer cannot have multiple collection records for the same:
 
-- Farmer payment management
-- Automatic total liters calculation
-- Automatic total amount calculation
-- Payment approval
-- Mark payment as paid
-- Payment method tracking
+```text
+Farmer + Date + Shift
+```
+
+---
+
+## 💰 Payment Management
+
+The payment module is designed to manage farmer payments.
+
+### Supported functionality
+
+- Farmer payment records
+- Total milk quantity calculation
+- Total amount calculation
+- Payment status
+- Payment method
+- Payment date
 - Farmer payment history
 - Duplicate payment prevention
 
-> 🚧 **Payment Module:** Some payment functionality is currently under development.
+> 🚧 **Note:** Some advanced payment functionality is still under development.
 
-### 📊 Reports
+---
+
+## 📊 Reports
+
+The system provides reporting functionality for dairy operations.
+
+### Reports include
 
 - Daily milk collection report
-- Farmer-wise report
-- Date-range reports
-- Total liters
-- Total amount
-- Excel payment report
-
-### 📄 PDF Receipts
-
-- Generate payment receipts
-- Farmer details
-- Milk collection details
-- Payment information
-- Downloadable PDF receipts
+- Farmer-wise collection report
+- Date-range report
+- Total milk quantity
+- Total collection amount
+- Payment reports
+- Excel report generation
 
 ---
 
-## 🌐 Live Demo
+## 📄 PDF Receipts
 
-**Live API:**  
-https://milk-dairy-backend-vatt.onrender.com
+Payment receipts can be generated as PDF documents.
 
-**Swagger API Documentation:**  
-https://milk-dairy-backend-vatt.onrender.com/docs
-
----
-
-## 🏗️ System Architecture
+Receipt information can include:
 
 ```text
-┌──────────────────────┐
-│   Flutter App        │
-│   Mobile Frontend    │
-└──────────┬───────────┘
-           │
-           │ REST API
-           ▼
-┌──────────────────────┐
-│   FastAPI Backend    │
-│   Python             │
-└──────────┬───────────┘
-           │
-           │ SQLAlchemy ORM
-           ▼
-┌──────────────────────┐
-│   PostgreSQL         │
-│   Database           │
-└──────────────────────┘
+Farmer Details
+Milk Collection Details
+Total Quantity
+Total Amount
+Payment Information
 ```
 
-The Flutter application communicates with the FastAPI backend through REST APIs, while PostgreSQL is used for persistent data storage.
+PDF generation is implemented using **ReportLab**.
 
 ---
 
-## 🛠️ Tech Stack
+# 🏗️ System Architecture
 
-### Backend
+```text
+                    ┌───────────────────────┐
+                    │      Flutter App      │
+                    │    Mobile Frontend    │
+                    └───────────┬───────────┘
+                                │
+                                │ HTTP / REST API
+                                ▼
+                    ┌───────────────────────┐
+                    │    FastAPI Backend    │
+                    │        Python         │
+                    └───────────┬───────────┘
+                                │
+                                │ SQLAlchemy ORM
+                                ▼
+                    ┌───────────────────────┐
+                    │      PostgreSQL       │
+                    │       Database        │
+                    └───────────────────────┘
+```
+
+### Architecture Flow
+
+```text
+Flutter
+   ↓
+REST API
+   ↓
+FastAPI
+   ↓
+Authentication / Validation
+   ↓
+SQLAlchemy
+   ↓
+PostgreSQL
+```
+
+The Flutter application communicates with the FastAPI backend through REST APIs, while PostgreSQL provides persistent data storage.
+
+---
+
+# 🛠️ Tech Stack
+
+## Backend
 
 - Python
 - FastAPI
 - SQLAlchemy
 - Pydantic
+- Uvicorn
 
-### Authentication
+## Authentication
 
 - JWT
 - OAuth2 Password Flow
 - Passlib
 - bcrypt
 
-### Database
+## Database
 
 - PostgreSQL
 - SQLAlchemy ORM
 - Alembic
 
-### Reporting
+## Reporting
 
 - ReportLab
 - OpenPyXL
 
-### DevOps
+## Frontend
+
+- Flutter
+- Dart
+- REST API integration
+
+## DevOps
 
 - Docker
 - Docker Compose
+- Render
 
-### Development Tools
+## Development Tools
 
 - Git
 - GitHub
 - VS Code
-- Uvicorn
 
 ---
 
-## 📁 Project Structure
+# 📁 Backend Project Structure
 
 ```text
 backend/
@@ -167,6 +252,8 @@ backend/
 │   ├── utils/
 │   └── main.py
 │
+├── alembic/
+│
 ├── .gitignore
 ├── requirements.txt
 ├── Dockerfile
@@ -176,9 +263,9 @@ backend/
 
 ---
 
-## 🔌 API Modules
+# 🔌 API Modules
 
-The backend is organized into modular API routers:
+The backend is organized using modular FastAPI routers.
 
 ```text
 Authentication
@@ -191,11 +278,11 @@ Ledger
 Receipts
 ```
 
-This modular structure keeps the FastAPI application organized, maintainable, and easier to extend.
+This structure keeps the application modular, maintainable, and easier to extend.
 
 ---
 
-## 👨‍🌾 Farmer API
+# 👨‍🌾 Farmer API
 
 Example endpoints:
 
@@ -207,9 +294,11 @@ PUT    /farmers/{farmer_id}
 DELETE /farmers/{farmer_id}
 ```
 
+These endpoints provide CRUD operations for farmer management.
+
 ---
 
-## 🥛 Milk Collection API
+# 🥛 Milk Collection API
 
 Example endpoints:
 
@@ -231,69 +320,93 @@ Rate
 Amount
 ```
 
-The system prevents duplicate entries for the same:
+### Duplicate Prevention
+
+The application prevents duplicate collection records for the same:
 
 ```text
-Farmer + Date + Shift
+Farmer + Collection Date + Shift
 ```
+
+For example:
+
+```text
+Farmer: 101
+Date: 2026-12-16
+Shift: Morning
+```
+
+cannot be inserted twice.
 
 ---
 
-## 💰 Payment Module
+# 💰 Payment Module
 
 The payment module manages farmer payment records.
 
-It supports:
+Example information:
 
 ```text
+Farmer
 Total Liters
 Total Amount
 Payment Status
 Payment Method
 Payment Date
-Farmer Payment History
 ```
 
-> 🚧 Some payment functionality is currently under development.
+> 🚧 Advanced payment functionality and online payment integration are planned improvements.
 
 ---
 
-## 📊 Reports
+# 📊 Reports
 
-The system provides reporting functionality for dairy operations.
+The reporting system helps analyze dairy collection and payment information.
 
-Supported reports include:
-
-- Daily milk collection
-- Farmer-wise collection
-- Date-range collection
-- Total milk quantity
-- Total collection amount
-- Excel payment reports
-
----
-
-## 📄 PDF Receipts
-
-Payment receipts can be generated as PDF documents.
-
-A receipt can contain:
+Available report types include:
 
 ```text
-Farmer Details
-Milk Collection Details
-Total Quantity
+Daily Collection
+Farmer-wise Collection
+Date-range Collection
+Total Liters
 Total Amount
-Payment Information
+Payment Report
 ```
 
-PDF generation is implemented using **ReportLab**.
+Excel reports are generated using **OpenPyXL**.
 
 ---
 
-## 🗄️ Database
+# 📄 PDF Receipts
 
-The application uses **PostgreSQL** as the primary database.
+The application supports PDF receipt generation using **ReportLab**.
+
+Example receipt information:
+
+```text
+--------------------------------
+       MILK DAIRY RECEIPT
+--------------------------------
+
+Farmer Name
+Farmer Mobile
+Collection Period
+
+Total Quantity
+Total Amount
+
+Payment Method
+Payment Date
+
+--------------------------------
+```
+
+---
+
+# 🗄️ Database Design
+
+The application uses **PostgreSQL** as the primary relational database.
 
 Main tables include:
 
@@ -306,7 +419,7 @@ payments
 
 ### Milk Collection Constraint
 
-Duplicate milk collection is prevented using:
+The milk collection table prevents duplicate records using:
 
 ```text
 farmer_id
@@ -314,92 +427,120 @@ collection_date
 shift
 ```
 
-For example, the same farmer cannot have two morning collection records for the same date.
+This ensures that one farmer cannot have multiple morning or evening collection entries for the same date.
 
 ---
 
-## 🔐 Security
+# 🔐 Security
 
-The API uses JWT-based authentication.
+The backend uses JWT-based authentication for protected API endpoints.
 
-Authentication flow:
+### Authentication Flow
 
 ```text
 User Login
-    ↓
+     ↓
 Validate Credentials
-    ↓
+     ↓
+Verify Password
+     ↓
 Generate JWT Token
-    ↓
-Client Stores Token
-    ↓
-Token Sent With API Request
-    ↓
-Protected Endpoint
+     ↓
+Client Sends Token
+     ↓
+Protected API Endpoint
+     ↓
+Validate Token
+     ↓
+Return Response
 ```
 
-Passwords are stored using secure password hashing rather than plain text.
+Passwords are stored using password hashing instead of plain-text storage.
 
 ---
 
-## 🐳 Docker
+# 🔄 Database Migrations
 
-The backend is containerized using Docker.
+Database schema changes are managed using **Alembic**.
 
-Start the application using Docker Compose:
+Example:
+
+```bash
+alembic upgrade head
+```
+
+Alembic allows database schema changes to be version-controlled and applied consistently across environments.
+
+---
+
+# 🐳 Docker
+
+The backend application is containerized using Docker.
+
+### Start the application
 
 ```bash
 docker compose up -d
 ```
 
-Check running containers:
+### Check containers
 
 ```bash
 docker compose ps
 ```
 
-Stop containers:
+### Stop containers
 
 ```bash
 docker compose down
 ```
 
+Docker Compose is also used to run the backend and PostgreSQL database together in the local development environment.
+
 ---
 
-## ▶️ Run Locally
+# ▶️ Run Locally
 
-### 1. Clone the Repository
+## 1. Clone the Repository
 
 ```bash
 git clone <BACKEND_GITHUB_URL>
 cd <PROJECT_FOLDER>
 ```
 
-### 2. Create Virtual Environment
+Replace `<BACKEND_GITHUB_URL>` with the actual GitHub repository URL.
+
+---
+
+## 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate Virtual Environment
+---
 
-Windows:
+## 3. Activate Virtual Environment
+
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+---
+
+## 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+---
 
-Create a `.env` file.
+## 5. Configure Environment Variables
 
-Example:
+Create a `.env` file:
 
 ```env
 DATABASE_URL=your_postgresql_database_url
@@ -407,15 +548,25 @@ SECRET_KEY=your_secret_key
 ALGORITHM=HS256
 ```
 
-> Do not commit your `.env` file to GitHub.
+> ⚠️ Never commit `.env` or production secrets to GitHub.
 
-### 6. Run the Backend
+---
+
+## 6. Run Database Migrations
+
+```bash
+alembic upgrade head
+```
+
+---
+
+## 7. Start FastAPI
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-The API will run at:
+The backend will be available at:
 
 ```text
 http://127.0.0.1:8000
@@ -423,30 +574,173 @@ http://127.0.0.1:8000
 
 ---
 
-## 📚 API Documentation
+# 📚 API Documentation
 
-FastAPI automatically generates interactive API documentation.
+FastAPI provides automatic interactive API documentation through Swagger UI and ReDoc.
 
-### Swagger UI
+## Local Swagger
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-### OpenAPI
+## Local ReDoc
+
+```text
+http://127.0.0.1:8000/redoc
+```
+
+## Local OpenAPI Schema
 
 ```text
 http://127.0.0.1:8000/openapi.json
 ```
 
+## Production Swagger
+
+```text
+https://milk-dairy-backend-vatt.onrender.com/docs
+```
+
+---
+
+# 🌐 Deployment
+
+The backend is deployed on **Render** using Docker.
+
+### Production Architecture
+
+```text
+                    Internet
+                       │
+                       ▼
+              ┌─────────────────┐
+              │     Render      │
+              │ Docker Backend  │
+              └────────┬────────┘
+                       │
+                       ▼
+                FastAPI API
+                       │
+                       ▼
+                 PostgreSQL
+```
+
+The production backend is accessible through:
+
+```text
+https://milk-dairy-backend-vatt.onrender.com
+```
+
+---
+
+# 📱 Flutter Frontend
+
+The project also includes a Flutter frontend application that communicates with the FastAPI backend.
+
+### Frontend responsibilities
+
+- Authentication UI
+- Farmer management
+- Milk collection management
+- Dashboard
+- API integration
+- Payment-related screens
+- Backend communication
+- Mobile application interface
+
+### Backend Connection
+
+```text
+Flutter App
+     ↓
+HTTP Request
+     ↓
+FastAPI REST API
+     ↓
+PostgreSQL
+```
+
+> 📸 Flutter UI screenshots will be added to this README.
+
+---
+
+# 🧪 API Testing
+
+The API can be tested directly through the production Swagger interface.
+
 ### Production Swagger
 
 https://milk-dairy-backend-vatt.onrender.com/docs
 
+Swagger provides an interactive interface for:
+
+- Authentication
+- Sending API requests
+- Testing CRUD operations
+- Inspecting request schemas
+- Inspecting response schemas
+- Testing protected endpoints
+
 ---
 
-## 🌐 Deployment
+# 📌 Project Highlights
 
-The backend is deployed on **Render** using Docker.
+This project demonstrates practical experience with:
 
-### Production API
+- REST API development
+- FastAPI
+- Python backend development
+- PostgreSQL
+- SQLAlchemy ORM
+- Alembic migrations
+- JWT authentication
+- OAuth2 Password Flow
+- CRUD operations
+- Pydantic validation
+- Database constraints
+- PDF generation
+- Excel report generation
+- Docker
+- Docker Compose
+- Render deployment
+- Flutter API integration
+- Git and GitHub
+
+---
+
+# 💡 What I Learned
+
+While building this project, I worked with:
+
+```text
+REST API Design
+Database Relationships
+Authentication
+JWT Tokens
+ORM
+Database Migrations
+Validation
+Error Handling
+Docker
+Docker Compose
+Cloud Deployment
+Flutter API Integration
+```
+
+The project helped me understand how a backend application moves from local development to a deployed production environment.
+
+---
+
+# 🚧 Future Improvements
+
+Planned improvements include:
+
+- Complete payment workflow
+- Online payment gateway integration
+- Automated payment processing
+- Farmer mobile application improvements
+- Advanced dashboard analytics
+- Role-based permissions
+- Notifications
+- Automated testing using Py
